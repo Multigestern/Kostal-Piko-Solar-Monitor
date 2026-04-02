@@ -60,7 +60,7 @@ class SolarMonitorConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         return self.async_show_form(
             step_id="user",
             data_schema=vol.Schema({
-                vol.Required(CONF_HOST, default="10.0.67.81"): str,
+                vol.Required(CONF_HOST, default=""): str,
                 vol.Optional(CONF_DEVICE_NAME, default=""): str,
             }),
             errors=errors,
