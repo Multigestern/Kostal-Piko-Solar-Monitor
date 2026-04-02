@@ -126,6 +126,45 @@ DERIVED_SENSOR_STATE_CLASS = {
     "HouseConsumptionEnergy": SensorStateClass.TOTAL_INCREASING,
 }
 
+FRIENDLY_MEASUREMENT_NAMES = {
+    # Inverter raw values
+    "AC_Power": "PV Leistung AC",
+    "AC_Power_fast": "PV Leistung AC (schnell)",
+    "AC_Current": "AC Strom",
+    "AC_Voltage": "AC Spannung",
+    "AC_Frequency": "Netzfrequenz",
+    "DC_Current": "DC Strom",
+    "DC_Voltage": "DC Spannung",
+    "Derating": "Leistungsbegrenzung",
+    "GridPower": "Netzleistung",
+    "GridConsumedPower": "Netzbezug Leistung",
+    "GridInjectedPower": "Netzeinspeisung Leistung",
+    "OwnConsumedPower": "Eigenverbrauch Leistung",
+    "BMS_BAT_SoC": "Akkuladestand (BMS)",
+    "BMS_BAT_Power": "Akkuleistung (BMS)",
+    "BMS_BAT_Current": "Akkustrom (BMS)",
+    "BMS_BAT_Voltage": "Akkuspannung (BMS)",
+    "BDC_BAT_Power": "Akkuleistung (BDC)",
+    "BDC_BAT_Current": "Akkustrom (BDC)",
+    "BDC_BAT_Voltage": "Akkuspannung (BDC)",
+    "Produced_Yield": "Ertrag",
+    "Produced_Total_Yield": "Gesamtertrag",
+    # Derived values
+    "BatteryStateOfCharge": "Akkuladestand",
+    "BatteryChargingPower": "Akkuladung Leistung",
+    "BatteryDischargingPower": "Akkuentladung Leistung",
+    "GridImportPower": "Netzbezug Leistung",
+    "GridExportPower": "Netzeinspeisung Leistung",
+    "SolarProductionPower": "Solarproduktion Leistung",
+    "HouseConsumptionPower": "Hausverbrauch Leistung",
+    "BatteryChargingEnergy": "Akkuladung Energie",
+    "BatteryDischargingEnergy": "Akkuentladung Energie",
+    "GridImportEnergy": "Netzbezug Energie",
+    "GridExportEnergy": "Netzeinspeisung Energie",
+    "SolarProductionEnergy": "Solarproduktion Energie",
+    "HouseConsumptionEnergy": "Hausverbrauch Energie",
+}
+
 
 @dataclass
 class MeasurementMetadata:
@@ -436,6 +475,8 @@ def _slugify(text: str) -> str:
 
 
 def _friendly_measurement_name(measurement_type: str) -> str:
+    if measurement_type in FRIENDLY_MEASUREMENT_NAMES:
+        return FRIENDLY_MEASUREMENT_NAMES[measurement_type]
     text = re.sub(r"([a-z0-9])([A-Z])", r"\1 \2", measurement_type)
     return text.replace("_", " ")
 
