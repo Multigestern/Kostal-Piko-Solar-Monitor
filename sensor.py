@@ -182,7 +182,7 @@ def setup_platform(hass, config, add_entities, discovery_info=None):
     measurements_url = config.get(CONF_MEASUREMENTS_URL)
     device_name = config.get(CONF_DEVICE_NAME)
 
-    _setup_entities(host, url, measurements_url, device_name, add_entities)
+    _setup_entities(host, url, measurements_url, device_name, add_entities, instance_id="yaml")
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback):
@@ -192,15 +192,15 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_e
     measurements_url = entry.data.get(CONF_MEASUREMENTS_URL)
     device_name = entry.data.get(CONF_DEVICE_NAME)
 
-    _setup_entities(host, url, measurements_url, device_name, async_add_entities)
+    _setup_entities(host, url, measurements_url, device_name, async_add_entities, instance_id=entry.entry_id)
 
 
-def _setup_entities(host, url, measurements_url, device_name, add_entities):
+def _setup_entities(host, url, measurements_url, device_name, add_entities, instance_id):
     """Create all entities for one inverter."""
 
     urls = _build_urls(host, url, measurements_url)
 
-    data = SolarMonitorData(urls)
+    data = SolarMonitorData(urls, instance_id=instance_id)
     data.update()  # Initialdaten laden
 
     resolved_device_name = device_name or data.device_name or DEFAULT_NAME
@@ -237,8 +237,9 @@ def _setup_entities(host, url, measurements_url, device_name, add_entities):
 class SolarMonitorData:
     """Fetch data from the Solar Monitor API."""
 
-    def __init__(self, urls):
+    def __init__(self, urls, instance_id):
         self._urls = [u for u in urls if u]
+        self.instance_id = instance_id
         self._session = requests.Session()
         self.measurements = {}
         self.metadata = {}
@@ -454,7 +455,11 @@ class SolarSensor(SensorEntity):
 
     @property
     def unique_id(self) -> str:
-        return f"{_slugify(self._device_name)}_{_slugify(self._measurement_type)}"
+        return f"{_slugify(self.instance_namespace)}_{_slugify(self._device_name)}_{_slugify(self._measurement_type)}"
+
+    @property
+    def instance_namespace(self) -> str:
+        return self._data.instance_id or "default"
 
     @property
     def name(self) -> str:
