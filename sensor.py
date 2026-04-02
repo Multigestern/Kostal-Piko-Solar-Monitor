@@ -534,6 +534,18 @@ class AccumulatedEnergySensor(SolarSensor, RestoreEntity):
     def state(self):
         return round(self._energy_state, 5)
 
+    @property
+    def unit_of_measurement(self):
+        return "kWh"
+
+    @property
+    def device_class(self):
+        return SensorDeviceClass.ENERGY
+
+    @property
+    def state_class(self):
+        return SensorStateClass.TOTAL_INCREASING
+
     def update(self):
         self._data.update()
         now = dt_util.utcnow()
