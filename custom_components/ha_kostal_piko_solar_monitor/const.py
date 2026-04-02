@@ -1,4 +1,4 @@
-DOMAIN = "solar_monitor"
+DOMAIN = "ha_kostal_piko_solar_monitor"
 
 CONF_HOST = "host"
 CONF_URL = "url"

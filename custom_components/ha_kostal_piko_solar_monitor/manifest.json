@@ -1,0 +1,13 @@
+{
+  "domain": "ha_kostal_piko_solar_monitor",
+  "name": "Kostal Piko Solar Monitor",
+  "version": "1.1.1",
+  "documentation": "https://gitlab.multiclan.ninja/Geilmann/solar-monitor/-/blob/main/README.md",
+  "issue_tracker": "https://gitlab.multiclan.ninja/Geilmann/solar-monitor/-/issues",
+  "icon": "mdi:solar-power-variant",
+  "config_flow": true,
+  "iot_class": "local_polling",
+  "dependencies": ["sensor"],
+  "codeowners": ["@Multigestern"],
+  "requirements": []
+}

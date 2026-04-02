@@ -1,144 +1,136 @@
-# Solar Monitor
+# Kostal Piko Solar Monitor
 
-Home Assistant Custom Component fuer KOSTAL PIKO Wechselrichter mit Akku-Unterstuetzung.
+Home Assistant custom integration for KOSTAL PIKO inverters with battery support.
 
-Die Integration liest die festen XML-Endpunkte des Wechselrichters aus und stellt die wichtigsten Werte fuer Dashboard und Energy Dashboard als Sensoren bereit. Ziel ist eine moeglichst einfache Einrichtung: in der UI nur die IP-Adresse eintragen, Rest passiert automatisch.
+This integration reads the fixed inverter XML endpoints and creates sensors that are ready for Lovelace and the Energy Dashboard.
 
-## Funktionen
+## Highlights
 
-- Einrichtung ueber Home Assistant UI per Host/IP
-- YAML-Unterstuetzung fuer einfache Setups
-- Automatische Nutzung von `/all.xml` und `/measurements.xml`
-- PV-, Netz-, Verbrauchs- und Akku-Sensoren
-- Akku-Ladestand als Prozent-Sensor
-- Abgeleitete Leistungs-Sensoren fuer Laden, Entladen, Netzbezug und Netzeinspeisung
-- Eingebaute Energiezaehler in kWh fuer das Energy Dashboard
-- Gruppierung der Sensoren unter einem gemeinsamen Home-Assistant-Device
+- UI setup via host or IP
+- Optional YAML setup
+- Automatic use of `/all.xml` and `/measurements.xml`
+- PV, battery, grid and household consumption sensors
+- Battery state of charge and charge/discharge power
+- Built-in cumulative energy sensors (`kWh`) for Energy Dashboard
+- Device grouping in Home Assistant device registry
 
-## Voraussetzungen
+## Requirements
 
-- Home Assistant mit `custom_components`
-- Netzwerkzugriff auf den Wechselrichter
-- KOSTAL PIKO mit erreichbarem Webinterface
+- Home Assistant
+- Network access to the inverter
+- KOSTAL PIKO inverter with reachable web interface
 
 ## Installation
 
-Die Dateien gehoeren nach:
+### HACS (recommended)
+
+1. Open HACS.
+2. Go to Integrations.
+3. Add this repository as custom repository.
+4. Select category `Integration`.
+5. Install `Kostal Piko Solar Monitor`.
+6. Restart Home Assistant.
+
+### Manual
+
+Copy the integration folder to:
 
 ```text
-config/custom_components/solar_monitor/
+config/custom_components/ha_kostal_piko_solar_monitor/
 ```
 
-Mindestens diese Dateien werden benoetigt:
+Then restart Home Assistant.
 
-- `__init__.py`
-- `config_flow.py`
-- `const.py`
-- `manifest.json`
-- `sensor.py`
-- `strings.json`
+## Configuration
 
-Danach Home Assistant neu starten.
+### UI setup
 
-## Einrichtung ueber die UI
+1. Open `Settings -> Devices & Services -> Add Integration`.
+2. Select `Kostal Piko Solar Monitor`.
+3. Enter inverter host or IP.
+4. Optionally set a display name.
 
-1. In Home Assistant `Einstellungen -> Geraete und Dienste -> Integration hinzufuegen` oeffnen.
-2. `Solar Monitor` auswaehlen.
-3. IP-Adresse oder Hostnamen des Wechselrichters eintragen, z. B. `10.0.67.81`.
-4. Optional einen eigenen Anzeigenamen setzen.
-
-Die Integration prueft die Verbindung ueber `http://<host>/all.xml`.
-
-## YAML-Konfiguration
-
-Falls die Einrichtung lieber ueber `configuration.yaml` erfolgen soll:
+### YAML setup
 
 ```yaml
 sensor:
-	- platform: solar_monitor
-		host: 10.0.67.81
-		device_name: "PIKO 4.6-2 MP plus"
+  - platform: ha_kostal_piko_solar_monitor
+    host: "inverter.local"
+    device_name: "Kostal Piko"
 ```
 
-Die XML-URLs muessen nicht explizit angegeben werden, da sie im Code fest hinterlegt sind.
+## Energy Dashboard mapping
 
-## Wichtige Sensoren
+Recommended mapping:
 
-### Direkte Messwerte vom Wechselrichter
+- Solar production: `..._solar_production_energy`
+- Grid import: `..._grid_import_energy`
+- Grid export: `..._grid_export_energy`
+- Battery charged: `..._battery_charging_energy`
+- Battery discharged: `..._battery_discharging_energy`
 
-- `..._ac_power`
-- `..._ac_current`
-- `..._gridpower`
-- `..._gridconsumedpower`
-- `..._gridinjectedpower`
-- `..._ownconsumedpower`
-- `..._bms_bat_soc`
-- `..._bms_bat_power`
-- `..._produced_yield`
-
-### Abgeleitete Sensoren
+Battery state of charge is available as:
 
 - `..._battery_state_of_charge`
+
+## Sensor groups
+
+Raw inverter measurements include examples like:
+
+- `..._ac_power`
+- `..._bms_bat_soc`
+- `..._gridpower`
+- `..._produced_yield`
+
+Derived sensors include:
+
 - `..._battery_charging_power`
 - `..._battery_discharging_power`
-- `..._grid_import_power`
-- `..._grid_export_power`
-- `..._solar_production_power`
 - `..._house_consumption_power`
+- `..._solar_production_power`
 
-### Energiezaehler fuer das Energy Dashboard
+Built-in cumulative energy sensors include:
 
 - `..._battery_charging_energy`
 - `..._battery_discharging_energy`
 - `..._grid_import_energy`
 - `..._grid_export_energy`
-- `..._solar_production_energy`
-- `..._house_consumption_energy`
 
-## Energy Dashboard
+## Troubleshooting
 
-Fuer ein typisches Setup koennen diese Sensoren verwendet werden:
+### Energy sensors not visible in Energy Dashboard
 
-- Solarproduktion: `..._solar_production_energy`
-- Netzbezug: `..._grid_import_energy`
-- Netzeinspeisung: `..._grid_export_energy`
-- Akku geladen: `..._battery_charging_energy`
-- Akku entladen: `..._battery_discharging_energy`
+If battery/grid energy sensors are not selectable, check:
 
-Der aktuelle Akkuladestand ist ueber `..._battery_state_of_charge` sichtbar.
+1. `Developer Tools -> Statistics` for unit issues.
+2. Repair invalid statistics metadata (for example `None` to `kWh`).
+3. Wait a few minutes after repair for statistics to be generated.
 
-## Funktionsweise
+### Unknown values on grid sensors
 
-Die Integration liest die XML-Daten des Wechselrichters zyklisch aus und erstellt daraus:
+Some `Grid*` values can remain `unknown` if no compatible external meter is connected to the inverter, or if the meter communication is unavailable.
 
-- direkte Rohsensoren aus den gelieferten Messwerten
-- abgeleitete Leistungssensoren fuer Akkufluss, Netzfluss und Hausverbrauch
-- fortlaufende Energiezaehler auf Basis der Leistungssensoren
+## Development
 
-Die Sensoren sind so klassifiziert, dass Home Assistant sie moeglichst direkt fuer Dashboards und das Energy Dashboard verwenden kann.
-
-## Entwicklung
-
-Fuer lokale Entwicklung oder statische Pruefung kann ein Python-Environment genutzt werden.
-
-Abhaengigkeiten installieren:
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-In `requirements.txt` sind bewusst nur die direkt benoetigten Pakete enthalten:
+Optional syntax check:
 
-- `homeassistant`
-- `requests`
-- `voluptuous`
+```bash
+python -m py_compile custom_components/ha_kostal_piko_solar_monitor/*.py
+```
 
-## Grenzen und Hinweise
+## Maintainer notes
 
-- Die Integration ist aktuell fuer KOSTAL PIKO-Modelle mit festen XML-Endpunkten ausgelegt.
-- Einige Werte wie Hausverbrauch koennen aus anderen Messpunkten approximiert werden, wenn der Wechselrichter nicht alle Felder liefert.
-- Die Richtung von Batterie-Leistung basiert auf dem vom Geraet gemeldeten Vorzeichen. Falls ein Modell das umgekehrt liefert, muss die Ableitungslogik angepasst werden.
+- Integration domain: `ha_kostal_piko_solar_monitor`
+- HACS metadata: `hacs.json`
+- Main component files: `custom_components/ha_kostal_piko_solar_monitor/`
+- Keep manifest version in sync with release tags
 
-## Projektziel
+## License
 
-Dieses Projekt soll eine einfach nutzbare Home-Assistant-Integration fuer eine KOSTAL-PV-Anlage mit Akku sein, ohne dass fuer die Grundeinrichtung Templates oder manuelle URL-Konfiguration noetig sind.
+MIT. See `LICENSE`.
