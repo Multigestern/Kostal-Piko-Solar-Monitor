@@ -192,7 +192,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_e
     measurements_url = entry.data.get(CONF_MEASUREMENTS_URL)
     device_name = entry.data.get(CONF_DEVICE_NAME)
 
-    _setup_entities(host, url, measurements_url, device_name, async_add_entities, instance_id=entry.entry_id)
+    urls = _build_urls(host, url, measurements_url)
+    data = SolarMonitorData(urls, instance_id=entry.entry_id)
+    await hass.async_add_executor_job(data.update)
+
+    sensors = _create_entities(data, device_name)
+    # Data was already fetched via executor, avoid immediate refresh in event loop.
+    async_add_entities(sensors, False)
 
 
 def _setup_entities(host, url, measurements_url, device_name, add_entities, instance_id):
@@ -202,6 +208,14 @@ def _setup_entities(host, url, measurements_url, device_name, add_entities, inst
 
     data = SolarMonitorData(urls, instance_id=instance_id)
     data.update()  # Initialdaten laden
+
+    sensors = _create_entities(data, device_name)
+
+    add_entities(sensors, True)
+
+
+def _create_entities(data, device_name):
+    """Build entity list for one inverter instance."""
 
     resolved_device_name = device_name or data.device_name or DEFAULT_NAME
 
@@ -230,8 +244,7 @@ def _setup_entities(host, url, measurements_url, device_name, add_entities, inst
     sensors.append(AccumulatedEnergySensor(data, resolved_device_name, "GridExportPower", "GridExportEnergy"))
     sensors.append(AccumulatedEnergySensor(data, resolved_device_name, "SolarProductionPower", "SolarProductionEnergy"))
     sensors.append(AccumulatedEnergySensor(data, resolved_device_name, "HouseConsumptionPower", "HouseConsumptionEnergy"))
-
-    add_entities(sensors, True)
+    return sensors
 
 
 class SolarMonitorData:
