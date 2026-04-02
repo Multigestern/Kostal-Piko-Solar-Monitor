@@ -1,93 +1,144 @@
 # Solar Monitor
 
+Home Assistant Custom Component fuer KOSTAL PIKO Wechselrichter mit Akku-Unterstuetzung.
 
+Die Integration liest die festen XML-Endpunkte des Wechselrichters aus und stellt die wichtigsten Werte fuer Dashboard und Energy Dashboard als Sensoren bereit. Ziel ist eine moeglichst einfache Einrichtung: in der UI nur die IP-Adresse eintragen, Rest passiert automatisch.
 
-## Getting started
+## Funktionen
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+- Einrichtung ueber Home Assistant UI per Host/IP
+- YAML-Unterstuetzung fuer einfache Setups
+- Automatische Nutzung von `/all.xml` und `/measurements.xml`
+- PV-, Netz-, Verbrauchs- und Akku-Sensoren
+- Akku-Ladestand als Prozent-Sensor
+- Abgeleitete Leistungs-Sensoren fuer Laden, Entladen, Netzbezug und Netzeinspeisung
+- Eingebaute Energiezaehler in kWh fuer das Energy Dashboard
+- Gruppierung der Sensoren unter einem gemeinsamen Home-Assistant-Device
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+## Voraussetzungen
 
-## Add your files
-
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://gitlab.multiclan.ninja/Geilmann/solar-monitor.git
-git branch -M main
-git push -uf origin main
-```
-
-## Integrate with your tools
-
-* [Set up project integrations](https://gitlab.multiclan.ninja/Geilmann/solar-monitor/-/settings/integrations)
-
-## Collaborate with your team
-
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+- Home Assistant mit `custom_components`
+- Netzwerkzugriff auf den Wechselrichter
+- KOSTAL PIKO mit erreichbarem Webinterface
 
 ## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+Die Dateien gehoeren nach:
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+```text
+config/custom_components/solar_monitor/
+```
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+Mindestens diese Dateien werden benoetigt:
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+- `__init__.py`
+- `config_flow.py`
+- `const.py`
+- `manifest.json`
+- `sensor.py`
+- `strings.json`
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+Danach Home Assistant neu starten.
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+## Einrichtung ueber die UI
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+1. In Home Assistant `Einstellungen -> Geraete und Dienste -> Integration hinzufuegen` oeffnen.
+2. `Solar Monitor` auswaehlen.
+3. IP-Adresse oder Hostnamen des Wechselrichters eintragen, z. B. `10.0.67.81`.
+4. Optional einen eigenen Anzeigenamen setzen.
 
-## License
-For open source projects, say how it is licensed.
+Die Integration prueft die Verbindung ueber `http://<host>/all.xml`.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+## YAML-Konfiguration
+
+Falls die Einrichtung lieber ueber `configuration.yaml` erfolgen soll:
+
+```yaml
+sensor:
+	- platform: solar_monitor
+		host: 10.0.67.81
+		device_name: "PIKO 4.6-2 MP plus"
+```
+
+Die XML-URLs muessen nicht explizit angegeben werden, da sie im Code fest hinterlegt sind.
+
+## Wichtige Sensoren
+
+### Direkte Messwerte vom Wechselrichter
+
+- `..._ac_power`
+- `..._ac_current`
+- `..._gridpower`
+- `..._gridconsumedpower`
+- `..._gridinjectedpower`
+- `..._ownconsumedpower`
+- `..._bms_bat_soc`
+- `..._bms_bat_power`
+- `..._produced_yield`
+
+### Abgeleitete Sensoren
+
+- `..._battery_state_of_charge`
+- `..._battery_charging_power`
+- `..._battery_discharging_power`
+- `..._grid_import_power`
+- `..._grid_export_power`
+- `..._solar_production_power`
+- `..._house_consumption_power`
+
+### Energiezaehler fuer das Energy Dashboard
+
+- `..._battery_charging_energy`
+- `..._battery_discharging_energy`
+- `..._grid_import_energy`
+- `..._grid_export_energy`
+- `..._solar_production_energy`
+- `..._house_consumption_energy`
+
+## Energy Dashboard
+
+Fuer ein typisches Setup koennen diese Sensoren verwendet werden:
+
+- Solarproduktion: `..._solar_production_energy`
+- Netzbezug: `..._grid_import_energy`
+- Netzeinspeisung: `..._grid_export_energy`
+- Akku geladen: `..._battery_charging_energy`
+- Akku entladen: `..._battery_discharging_energy`
+
+Der aktuelle Akkuladestand ist ueber `..._battery_state_of_charge` sichtbar.
+
+## Funktionsweise
+
+Die Integration liest die XML-Daten des Wechselrichters zyklisch aus und erstellt daraus:
+
+- direkte Rohsensoren aus den gelieferten Messwerten
+- abgeleitete Leistungssensoren fuer Akkufluss, Netzfluss und Hausverbrauch
+- fortlaufende Energiezaehler auf Basis der Leistungssensoren
+
+Die Sensoren sind so klassifiziert, dass Home Assistant sie moeglichst direkt fuer Dashboards und das Energy Dashboard verwenden kann.
+
+## Entwicklung
+
+Fuer lokale Entwicklung oder statische Pruefung kann ein Python-Environment genutzt werden.
+
+Abhaengigkeiten installieren:
+
+```bash
+pip install -r requirements.txt
+```
+
+In `requirements.txt` sind bewusst nur die direkt benoetigten Pakete enthalten:
+
+- `homeassistant`
+- `requests`
+- `voluptuous`
+
+## Grenzen und Hinweise
+
+- Die Integration ist aktuell fuer KOSTAL PIKO-Modelle mit festen XML-Endpunkten ausgelegt.
+- Einige Werte wie Hausverbrauch koennen aus anderen Messpunkten approximiert werden, wenn der Wechselrichter nicht alle Felder liefert.
+- Die Richtung von Batterie-Leistung basiert auf dem vom Geraet gemeldeten Vorzeichen. Falls ein Modell das umgekehrt liefert, muss die Ableitungslogik angepasst werden.
+
+## Projektziel
+
+Dieses Projekt soll eine einfach nutzbare Home-Assistant-Integration fuer eine KOSTAL-PV-Anlage mit Akku sein, ohne dass fuer die Grundeinrichtung Templates oder manuelle URL-Konfiguration noetig sind.

@@ -1,0 +1,11 @@
+{
+  "domain": "solar_monitor",
+  "name": "Solar Monitor",
+  "version": "1.1.0",
+  "documentation": "",
+  "config_flow": true,
+  "iot_class": "local_polling",
+  "dependencies": ["sensor"],
+  "codeowners": ["@Multigestern"],
+  "requirements": []
+}
