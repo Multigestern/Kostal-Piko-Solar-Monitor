@@ -297,6 +297,9 @@ class SolarMonitorData:
         self.metadata = {}
         self.device_name = None
         self.device = DeviceMetadata()
+        # +1 means positive battery power is charging, -1 means discharging.
+        self._battery_power_sign = 1
+        self._last_battery_soc = None
         self.last_source_url = None
         self.last_update_success = False
 
@@ -329,8 +332,7 @@ class SolarMonitorData:
             hw_version=", ".join(hw_versions) if hw_versions else None,
         )
 
-    @staticmethod
-    def _derive_measurements(raw_measurements):
+    def _derive_measurements(self, raw_measurements):
         derived = {}
 
         battery_soc = _safe_float(raw_measurements.get("BMS_BAT_SoC"))
@@ -341,8 +343,21 @@ class SolarMonitorData:
         if bms_power is None:
             bms_power = _safe_float(raw_measurements.get("BDC_BAT_Power"))
         if bms_power is not None:
-            derived["BatteryChargingPower"] = max(bms_power, 0.0)
-            derived["BatteryDischargingPower"] = max(-bms_power, 0.0)
+            if battery_soc is not None and self._last_battery_soc is not None:
+                soc_delta = battery_soc - self._last_battery_soc
+                # Update sign only when trend and power are meaningful.
+                if abs(soc_delta) >= 0.05 and abs(bms_power) >= 20:
+                    if soc_delta < 0:
+                        self._battery_power_sign = -1 if bms_power > 0 else 1
+                    else:
+                        self._battery_power_sign = 1 if bms_power > 0 else -1
+
+            normalized_battery_power = bms_power * self._battery_power_sign
+            derived["BatteryChargingPower"] = max(normalized_battery_power, 0.0)
+            derived["BatteryDischargingPower"] = max(-normalized_battery_power, 0.0)
+
+        if battery_soc is not None:
+            self._last_battery_soc = battery_soc
 
         grid_consumed = _safe_float(raw_measurements.get("GridConsumedPower"))
         grid_injected = _safe_float(raw_measurements.get("GridInjectedPower"))
