@@ -2,19 +2,19 @@
   "config": {
     "step": {
       "user": {
-        "title": "PIKO Solar verbinden",
-        "description": "Host oder IP-Adresse des KOSTAL PIKO Wechselrichters eintragen.",
+        "title": "Connect PIKO Solar",
+        "description": "Enter the host or IP address of the KOSTAL PIKO inverter.",
         "data": {
-          "host": "Host / IP-Adresse",
-          "device_name": "Anzeigename (optional)"
+          "host": "Host / IP address",
+          "device_name": "Display name (optional)"
         }
       }
     },
     "error": {
-      "cannot_connect": "Verbindung zum Wechselrichter fehlgeschlagen"
+      "cannot_connect": "Failed to connect to the inverter"
     },
     "abort": {
-      "already_configured": "Dieser Wechselrichter ist bereits eingerichtet"
+      "already_configured": "This inverter is already configured"
     }
   }
 }

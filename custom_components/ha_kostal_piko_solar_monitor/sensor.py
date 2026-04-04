@@ -128,41 +128,41 @@ DERIVED_SENSOR_STATE_CLASS = {
 
 FRIENDLY_MEASUREMENT_NAMES = {
     # Inverter raw values
-    "AC_Power": "PV Leistung AC",
-    "AC_Power_fast": "PV Leistung AC (schnell)",
-    "AC_Current": "AC Strom",
-    "AC_Voltage": "AC Spannung",
-    "AC_Frequency": "Netzfrequenz",
-    "DC_Current": "DC Strom",
-    "DC_Voltage": "DC Spannung",
-    "Derating": "Leistungsbegrenzung",
-    "GridPower": "Netzleistung",
-    "GridConsumedPower": "Netzbezug Leistung",
-    "GridInjectedPower": "Netzeinspeisung Leistung",
-    "OwnConsumedPower": "Eigenverbrauch Leistung",
-    "BMS_BAT_SoC": "Akkuladestand (BMS)",
-    "BMS_BAT_Power": "Akkuleistung (BMS)",
-    "BMS_BAT_Current": "Akkustrom (BMS)",
-    "BMS_BAT_Voltage": "Akkuspannung (BMS)",
-    "BDC_BAT_Power": "Akkuleistung (BDC)",
-    "BDC_BAT_Current": "Akkustrom (BDC)",
-    "BDC_BAT_Voltage": "Akkuspannung (BDC)",
-    "Produced_Yield": "Ertrag",
-    "Produced_Total_Yield": "Gesamtertrag",
+    "AC_Power": "PV AC Power",
+    "AC_Power_fast": "PV AC Power (fast)",
+    "AC_Current": "AC Current",
+    "AC_Voltage": "AC Voltage",
+    "AC_Frequency": "Grid Frequency",
+    "DC_Current": "DC Current",
+    "DC_Voltage": "DC Voltage",
+    "Derating": "Power Limiting",
+    "GridPower": "Grid Power",
+    "GridConsumedPower": "Grid Import Power",
+    "GridInjectedPower": "Grid Export Power",
+    "OwnConsumedPower": "Self-Consumption Power",
+    "BMS_BAT_SoC": "Battery State of Charge (BMS)",
+    "BMS_BAT_Power": "Battery Power (BMS)",
+    "BMS_BAT_Current": "Battery Current (BMS)",
+    "BMS_BAT_Voltage": "Battery Voltage (BMS)",
+    "BDC_BAT_Power": "Battery Power (BDC)",
+    "BDC_BAT_Current": "Battery Current (BDC)",
+    "BDC_BAT_Voltage": "Battery Voltage (BDC)",
+    "Produced_Yield": "Yield",
+    "Produced_Total_Yield": "Total Yield",
     # Derived values
-    "BatteryStateOfCharge": "Akkuladestand",
-    "BatteryChargingPower": "Akkuladung Leistung",
-    "BatteryDischargingPower": "Akkuentladung Leistung",
-    "GridImportPower": "Netzbezug Leistung",
-    "GridExportPower": "Netzeinspeisung Leistung",
-    "SolarProductionPower": "Solarproduktion Leistung",
-    "HouseConsumptionPower": "Hausverbrauch Leistung",
-    "BatteryChargingEnergy": "Akkuladung Energie",
-    "BatteryDischargingEnergy": "Akkuentladung Energie",
-    "GridImportEnergy": "Netzbezug Energie",
-    "GridExportEnergy": "Netzeinspeisung Energie",
-    "SolarProductionEnergy": "Solarproduktion Energie",
-    "HouseConsumptionEnergy": "Hausverbrauch Energie",
+    "BatteryStateOfCharge": "Battery State of Charge",
+    "BatteryChargingPower": "Battery Charging Power",
+    "BatteryDischargingPower": "Battery Discharging Power",
+    "GridImportPower": "Grid Import Power",
+    "GridExportPower": "Grid Export Power",
+    "SolarProductionPower": "Solar Production Power",
+    "HouseConsumptionPower": "House Consumption Power",
+    "BatteryChargingEnergy": "Battery Charging Energy",
+    "BatteryDischargingEnergy": "Battery Discharging Energy",
+    "GridImportEnergy": "Grid Import Energy",
+    "GridExportEnergy": "Grid Export Energy",
+    "SolarProductionEnergy": "Solar Production Energy",
+    "HouseConsumptionEnergy": "House Consumption Energy",
 }
 
 
@@ -246,7 +246,7 @@ def _setup_entities(host, url, measurements_url, device_name, add_entities, inst
     urls = _build_urls(host, url, measurements_url)
 
     data = SolarMonitorData(urls, instance_id=instance_id)
-    data.update()  # Initialdaten laden
+    data.update()  # Load initial data
 
     sensors = _create_entities(data, device_name)
 
