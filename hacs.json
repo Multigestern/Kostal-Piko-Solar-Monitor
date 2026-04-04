@@ -1,8 +1,5 @@
 {
   "name": "Kostal Piko Solar Monitor",
-  "domains": [
-    "ha_kostal_piko_solar_monitor"
-  ],
   "homeassistant": "2025.1.0",
   "render_readme": true,
   "content_in_root": false
