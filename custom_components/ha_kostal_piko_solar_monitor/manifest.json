@@ -1,13 +1,13 @@
 {
   "domain": "ha_kostal_piko_solar_monitor",
   "name": "Kostal Piko Solar Monitor",
-  "version": "1.1.1",
-  "documentation": "https://github.com/Multigestern/Kostal-Piko-Solar-Monitor",
-  "issue_tracker": "https://github.com/Multigestern/Kostal-Piko-Solar-Monitor/issues",
-  "integration_type": "device",
-  "config_flow": true,
-  "iot_class": "local_polling",
-  "dependencies": ["sensor"],
   "codeowners": ["@Multigestern"],
-  "requirements": []
+  "config_flow": true,
+  "dependencies": ["sensor"],
+  "documentation": "https://github.com/Multigestern/Kostal-Piko-Solar-Monitor",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/Multigestern/Kostal-Piko-Solar-Monitor/issues",
+  "requirements": [],
+  "version": "1.1.1"
 }
