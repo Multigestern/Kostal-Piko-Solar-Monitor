@@ -1,5 +1,7 @@
 # Kostal Piko Solar Monitor
 
+[![Open your Home Assistant instance and open this repository inside HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Multigestern&repository=Kostal-Piko-Solar-Monitor&category=integration)
+
 Home Assistant custom integration for KOSTAL PIKO inverters with battery support.
 
 This integration reads the fixed inverter XML endpoints and creates sensors that are ready for Lovelace and the Energy Dashboard.
@@ -25,11 +27,12 @@ This integration reads the fixed inverter XML endpoints and creates sensors that
 ### HACS (recommended)
 
 1. Open HACS.
-2. Go to Integrations.
-3. Add this repository as custom repository.
-4. Select category `Integration`.
-5. Install `Kostal Piko Solar Monitor`.
-6. Restart Home Assistant.
+2. Go to `Integrations`.
+3. Open the menu and choose `Custom repositories`.
+4. Add `https://github.com/Multigestern/Kostal-Piko-Solar-Monitor`.
+5. Select category `Integration`.
+6. Install `Kostal Piko Solar Monitor`.
+7. Restart Home Assistant.
 
 ### Manual
 
@@ -130,6 +133,11 @@ python -m py_compile custom_components/ha_kostal_piko_solar_monitor/*.py
 - HACS metadata: `hacs.json`
 - Main component files: `custom_components/ha_kostal_piko_solar_monitor/`
 - Keep manifest version in sync with release tags
+
+## Support
+
+- Issues: `https://github.com/Multigestern/Kostal-Piko-Solar-Monitor/issues`
+- Repository: `https://github.com/Multigestern/Kostal-Piko-Solar-Monitor`
 
 ## License
 
