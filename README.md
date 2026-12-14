@@ -9,12 +9,15 @@ This integration reads the fixed inverter XML endpoints and creates sensors that
 ## Highlights
 
 - UI setup via host or IP
-- Optional YAML setup
 - Automatic use of `/all.xml` and `/measurements.xml`
 - PV, battery, grid and household consumption sensors
 - Battery state of charge and charge/discharge power
 - Built-in cumulative energy sensors (`kWh`) for Energy Dashboard
 - Device grouping in Home Assistant device registry
+- Configurable poll interval, with tolerance for a few transient misses before sensors go `unavailable`
+- Sensors for measurements that only start appearing after setup are added automatically
+- Host/IP can be updated in place via the integration's `Reconfigure` option (no duplicate device)
+- Stale/orphaned devices can be removed manually from the device page
 
 ## Requirements
 
@@ -53,14 +56,13 @@ Then restart Home Assistant.
 3. Enter inverter host or IP.
 4. Optionally set a display name.
 
-### YAML setup
+### Changing the host/IP later
 
-```yaml
-sensor:
-  - platform: ha_kostal_piko_solar_monitor
-    host: "inverter.local"
-    device_name: "Kostal Piko"
-```
+If the inverter's IP address changes (e.g. after a router reboot or DHCP reassignment), use `Settings -> Devices & Services -> Kostal Piko Solar Monitor -> Configure -> Reconfigure` to update the host. This keeps the existing device and entity history instead of creating a duplicate.
+
+### Poll interval
+
+The polling interval (default 30s, 10-600s) can be changed under `Settings -> Devices & Services -> Kostal Piko Solar Monitor -> Configure`.
 
 ## Energy Dashboard mapping
 
@@ -112,6 +114,10 @@ If battery/grid energy sensors are not selectable, check:
 ### Unknown values on grid sensors
 
 Some `Grid*` values can remain `unknown` if no compatible external meter is connected to the inverter, or if the meter communication is unavailable.
+
+### Removing a stale/duplicate device
+
+Open the device's page (`Settings -> Devices & Services -> Devices`) and use the `...` menu to delete it. If you still see duplicate devices after an IP change, consider using `Reconfigure` on the integration entry instead (see above) to avoid creating a new device the next time.
 
 ## Development
 

@@ -8,13 +8,33 @@
           "host": "Host / IP address",
           "device_name": "Display name (optional)"
         }
+      },
+      "reconfigure": {
+        "title": "Update PIKO Solar connection",
+        "description": "Update the host or IP address of the KOSTAL PIKO inverter.",
+        "data": {
+          "host": "Host / IP address",
+          "device_name": "Display name (optional)"
+        }
       }
     },
     "error": {
       "cannot_connect": "Failed to connect to the inverter"
     },
     "abort": {
-      "already_configured": "This inverter is already configured"
+      "already_configured": "This inverter is already configured",
+      "reconfigure_successful": "The connection was updated successfully",
+      "unique_id_mismatch": "This host belongs to a different inverter than the one configured here"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "PIKO Solar options",
+        "data": {
+          "scan_interval": "Poll interval (seconds)"
+        }
+      }
     }
   }
 }
